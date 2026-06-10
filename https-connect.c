@@ -118,6 +118,8 @@ static int httpsc_instance_init(struct redsocks_instance_t *instance)
         log_error(LOG_ERR, "Failed to allocate SSL context. SSL Error: %s", ERR_lib_error_string(err));
         return -1;
     }
+    if (instance->config.proxy_insecure)
+        SSL_CTX_set_verify(ctx, SSL_VERIFY_NONE, NULL);
     httpsc->ctx = ctx;
     return 0;
 }

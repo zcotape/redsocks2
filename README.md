@@ -186,6 +186,21 @@ List of supported encryption methods(Compiled with mbedTLS >= 2.16):
 > Note:
 > chacha20-ietf-poly1305 requires OpenSSL >= 1.1.0 or mbedTLS >= 2.16 with ChachaPoly support.
 
+### Redirect Traffic via HTTPS proxy (HTTP CONNECT over SSL)
+To use HTTPS proxy with `https-connect` type, compile with `ENABLE_HTTPS_PROXY=true`.
+
+	redsocks {
+		bind = "192.168.1.1:1081";
+		relay = "proxy.example.com:8443";
+		type = https-connect;
+		login = username;
+		password = passwd;
+		// Disable SSL certificate verification of the proxy server.
+		// This is useful when the proxy uses a self-signed certificate.
+		// Equivalent to curl's --proxy-insecure. Default: 0 (verify enabled).
+		proxy_insecure = 0;
+	}
+
 ### Redirect UDP based DNS Request via TCP connection
 Sending DNS request via TCP connection is one way to prevent from DNS
 poisoning. You can redirect all UDP based DNS requests via TCP connection
