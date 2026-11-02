@@ -41,6 +41,7 @@ typedef struct redsocks_config_t {
 	uint16_t listenq;
 	uint16_t autoproxy;
 	uint16_t timeout;
+	uint16_t proxy_insecure;
 	char *interface;// interface of relay
 } redsocks_config;
 

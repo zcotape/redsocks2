@@ -85,6 +85,8 @@ redsocks {
 
 	// known types: socks4, socks5, http-connect, http-relay
 	// New types: direct, shadowsocks, https-connect
+	// For type https-connect: set proxy_insecure = 1 to disable SSL
+	// certificate verification of the proxy (like curl --proxy-insecure).
 	// For type direct:
 	//     if `relay` is not specified, connections will be forwarded to
 	// original destinations.
@@ -110,6 +112,10 @@ redsocks {
 	// directly. Default is 10 seconds. When it is set to 0, default
 	// timeout value will be used.
 	timeout = 10;
+
+	// Disable SSL certificate verification for https-connect proxy.
+	// Default: 0 (verify enabled). Set to 1 to skip verification.
+	// proxy_insecure = 0;
 
 	// login = "foobar";// field 'login' is reused as encryption
 	                    // method of shadowsocks
